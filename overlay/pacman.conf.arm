@@ -28,9 +28,11 @@ Include = /etc/pacman.d/mirrorlist
 [aur]
 Include = /etc/pacman.d/mirrorlist
 
-[asahi-alarm]
-SigLevel = Never
-Include = /etc/pacman.d/mirrorlist.asahi-alarm
+# Asahi-only. A repo with no Server lines makes pacman -Syu fail
+# ("no servers configured for repository") on Parallels.
+# [asahi-alarm]
+# SigLevel = Never
+# Include = /etc/pacman.d/mirrorlist.asahi-alarm
 
 # [multilib]
 # Include = /etc/pacman.d/mirrorlist

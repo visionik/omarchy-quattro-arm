@@ -32,8 +32,13 @@ if [[ "$virt" != "none" ]]; then
   export OMARCHY_VIRTUALIZATION=true
 fi
 
-here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-if [[ -f "$here/overlay/pacman.conf.arm" ]]; then
+# Piped `curl | bash` has no BASH_SOURCE; treat that as a remote run.
+if [[ -n "${BASH_SOURCE[0]:-}" ]]; then
+  here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+else
+  here=""
+fi
+if [[ -n "$here" && -f "$here/overlay/pacman.conf.arm" ]]; then
   OVERLAY_ROOT="$here"
 else
   OVERLAY_ROOT=""
