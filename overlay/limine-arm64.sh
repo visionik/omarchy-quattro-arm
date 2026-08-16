@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # From jondkinney/armarchy amarchy-3-x (MIT). Quattro still needs ARM Limine.
 set -euo pipefail
-if [ -z "$OMARCHY_ARM" ]; then
+if [ -z "${OMARCHY_ARM:-}" ]; then
   echo "This script is for ARM64 systems only"
   return 0
 fi
 
-if [ -n "$ASAHI_ALARM" ]; then
+if [ -n "${ASAHI_ALARM:-}" ]; then
   echo "This script is for non-Asahi ARM64 systems only"
   return 0
 fi
@@ -30,12 +30,12 @@ echo "mkinitcpio hooks re-enabled"
 HOOKS="base udev plymouth keyboard autodetect modconf kms keymap consolefont block encrypt filesystems fsck"
 
 # Add btrfs hook for systems using btrfs (VMware and Parallels, but not Asahi)
-if [ -z "$ASAHI_ALARM" ]; then
+if [ -z "${ASAHI_ALARM:-}" ]; then
   HOOKS="$HOOKS btrfs-overlayfs"
 fi
 
 # Configure hooks for all platforms
-if [ -n "$OMARCHY_SKIP_LIMINE" ]; then
+if [ -n "${OMARCHY_SKIP_LIMINE:-}" ]; then
   echo "Configuring mkinitcpio hooks for VMware (btrfs + GRUB)..."
 else
   echo "Configuring mkinitcpio hooks for Parallels (btrfs + Limine)..."
@@ -46,8 +46,8 @@ HOOKS=($HOOKS)
 EOF
 
 # Skip Limine installation for Asahi and VMware
-if [ -n "$ASAHI_ALARM" ] || [ -n "$OMARCHY_SKIP_LIMINE" ]; then
-  if [ -n "$ASAHI_ALARM" ]; then
+if [ -n "${ASAHI_ALARM:-}" ] || [ -n "${OMARCHY_SKIP_LIMINE:-}" ]; then
+  if [ -n "${ASAHI_ALARM:-}" ]; then
     echo "Skipping Limine installation (Asahi uses U-Boot)"
     echo "Regenerating initramfs for U-Boot..."
   else
