@@ -1,0 +1,7 @@
+# Best-effort AUR. Failures are non-fatal.
+quickshell-git
+yay
+xdg-terminal-exec
+yaru-icon-theme
+ttf-ia-writer
+ghostty
